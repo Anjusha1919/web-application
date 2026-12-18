@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alumni Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #edf2f7;
+}
+
+.box {
+    background: white;
+    width: 450px;
+    margin: 70px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background: #24577d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h3>Login</h3>
+
+<form action="LoginServlet" method="post">
+
+<label>Username</label>
+<input type="text" name="username" required>
+
+<label>Password</label>
+<input type="password" name="password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p class="error">
+<script>
+if (new URLSearchParams(location.search).get("error") === "1") {
+    document.write("Invalid username or password. Please try again.");
+}
+</script>
+</p>
+
+<p>New user?
+<a href="signup.html">Sign up</a></p>
+
+</div>
+
+</body>
+</html>
